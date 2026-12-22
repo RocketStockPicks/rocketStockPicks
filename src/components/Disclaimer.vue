@@ -5,13 +5,11 @@
      <div class="disclaim-d ">
         
     
-  <marquee style="height:30px" behavior="scroll" direction="left" scrollamount="10" >
-      This is an Educational LEARNING and RESEARCH platform with a focus on TEACHING
-      how to TRADE in the Equity and Derivatives, Cryptos, Commodities and
-      Currency Markets.We are not sebi registered. We use cutting-edge technologies to generate long and
-      short signals on the technical charts, and we perform in-depth market
-      analysis to filter out our Rocket Stock Picks on a frequent basis.
-      
+  <marquee style="height:30px" behavior="scroll" direction="left" scrollamount="8" >
+      Rocket Stock Picks is an education platform that teaches investing and trading in equities and derivatives.
+      We are not registered with SEBI as a Research Analyst or Investment Adviser and do not give buy or sell
+      recommendations, tips or portfolio management. Stocks shown for study are not recommendations, and we may hold
+      positions in them. Trading, especially in options, carries a high risk of loss; most individual F&amp;O traders lose money.
   </marquee>
         
   

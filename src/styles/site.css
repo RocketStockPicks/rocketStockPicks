@@ -1,0 +1,37 @@
+/* Rocket Stock Picks main website - dark theme from the rocket logo (space navy, rocket yellow and red) */
+:root {
+  --bg: #060a17; --bg2: #0b1124; --card: #0e1630; --line: #1d2747; --ink: #eef2fb; --mute: #a3adc6;
+  --yellow: #f5b82e; --red: #e8494f; --blue: #6f8bff; --green: #3ccf8e;
+}
+.rsp { background: var(--bg); color: var(--ink); font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.v-application .rsp a { color: inherit; }
+.v-application .rsp .card a, .v-application .rsp .muted a { color: var(--yellow); }
+.rsp .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.rsp section { padding: 84px 0; border-bottom: 1px solid #0f1730; scroll-margin-top: 64px; }
+.rsp .eyebrow { color: var(--yellow); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-align: center; }
+.rsp h2.sec-title { font-size: clamp(28px, 4vw, 44px); font-weight: 900; text-align: center; margin: 8px 0 12px; line-height: 1.15; }
+.rsp h2.sec-title em { font-style: normal; color: var(--yellow); }
+.rsp .lead { color: var(--mute); text-align: center; max-width: 720px; margin: 0 auto 44px; line-height: 1.6; }
+.rsp .grid { display: grid; gap: 22px; }
+.rsp .g3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.rsp .g4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.rsp .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+.rsp .card h3 { font-size: 19px; margin: 14px 0 8px; }
+.rsp .card p { color: var(--mute); line-height: 1.6; margin: 0; font-size: 15px; }
+.rsp .icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #15203f; color: var(--yellow); font-size: 22px; }
+.rsp .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 15px; }
+.rsp .btn.btn-main { background: var(--yellow); color: #1a1300; }
+.rsp .btn.ghost { border: 1px solid #33406b; color: var(--ink); background: transparent; }
+.rsp .btn.small { padding: 8px 14px; font-size: 14px; }
+.rsp .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #1a2550; color: var(--blue); }
+.rsp table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rsp th { background: #101a38; color: var(--mute); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; text-align: left; padding: 12px; }
+.rsp td { border-top: 1px solid var(--line); padding: 12px; vertical-align: top; }
+.rsp .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+.rsp .muted { color: var(--mute); }
+.rsp .small { font-size: 13px; }
+@media (max-width: 700px) { .rsp section { padding: 56px 0; } }
+
+.v-application .rsp .btn.btn-main { color: #1a1300; }
+.v-application .rsp .btn.ghost { color: var(--ink); }
+.rsp h2.sec-title em { font-style: normal; color: var(--yellow); }
