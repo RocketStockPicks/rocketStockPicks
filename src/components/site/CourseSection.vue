@@ -30,7 +30,7 @@ export default {
     { name: "2 · Foundations of trading", lessons: ["Charts and price action", "Technical indicators for swing trading", "Fundamentals with swing trades"] },
     { name: "3 · F&O trading (stocks)", lessons: ["Basics of F&O", "Strategies for stock F&O", "Risk management in F&O"] },
     { name: "4 · F&O trading (index)", lessons: ["Index trading strategies", "Index option strategies", "Geopolitical events and index trading"] },
-    { name: "Broker guides", lessons: ["HDFC Securities: open and fund", "FYERS: open and fund", "Interactive Brokers Australia"] },
+    { name: "Broker guides", lessons: ["HDFC Securities: open and fund", "FYERS: open and fund"] },
   ] }),
 };
 </script>

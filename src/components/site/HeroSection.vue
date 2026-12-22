@@ -4,7 +4,7 @@
       <div class="text">
         <span class="pill">{{ tag }}</span>
         <h1>Learn to invest and trade<br /><em>with a plan, not tips.</em></h1>
-        <p class="sub">Video lessons from first principles to index options, daily screens for India, the US and Australia,
+        <p class="sub">Video lessons from first principles to index options, daily screens for India and the US,
           20 chart patterns to study, and an Ask assistant that answers in plain words from our own data.</p>
         <div class="btns">
           <a class="btn btn-main" :href="app + '/signup'">Join free with your mobile number</a>
@@ -24,7 +24,7 @@ import { APP_URL, COURSE_TAG } from "@/siteConfig";
 export default {
   data: () => ({
     app: APP_URL, tag: COURSE_TAG,
-    stats: [{ n: "16", l: "video lessons" }, { n: "3", l: "markets: India, US, Australia" }, { n: "20", l: "chart patterns" }, { n: "24x7", l: "web app on any phone" }],
+    stats: [{ n: "15", l: "video lessons" }, { n: "2", l: "markets: India and the US" }, { n: "20", l: "chart patterns" }, { n: "24x7", l: "web app on any phone" }],
   }),
 };
 </script>
