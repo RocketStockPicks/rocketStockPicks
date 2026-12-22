@@ -1,29 +1,20 @@
 <template>
   <v-app>
-    <Navbar />
-
-    <v-main>
+    <v-main style="background:#060a17">
       <router-view />
     </v-main>
   </v-app>
 </template>
 
 <script>
-import Navbar from "./components/Navigation-Bar";
-export default {
-  name: "App",
-
-  data: () => ({
-    //
-  }),
-  components: { Navbar },
-};
+export default { name: "App" };
 </script>
-<style >
+<style>
 body,
 html {
   height: 100%;
   margin: 0;
+  background: #060a17;
+  scroll-behavior: smooth;
 }
-
 </style>

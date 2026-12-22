@@ -265,6 +265,7 @@
 </template>
   
 <script>
+import { YT_KEY } from "@/siteConfig";
 import axios from "axios";
 
 export default {
@@ -303,7 +304,7 @@ export default {
         .get(
           "https://youtube.googleapis.com/youtube/v3/playlistItems?playlistId=" +
             id +
-            "&key=AIzaSyDL-9ERf_tB09pDtdv-De2Cfyv7BIlA8UQ&part=contentDetails&maxResults=2"
+            "&key=" + YT_KEY + "&part=contentDetails&maxResults=2"
         )
         .then((response) => {
           console.log(response.data);
@@ -320,7 +321,7 @@ export default {
   mounted() {
     axios
       .get(
-        "https://youtube.googleapis.com/youtube/v3/playlistItems?playlistId=PLsHNXHp8BW0AHPtb2K1npfOhmipCUOSRt&key=AIzaSyDL-9ERf_tB09pDtdv-De2Cfyv7BIlA8UQ&part=contentDetails&maxResults=2"
+        "https://youtube.googleapis.com/youtube/v3/playlistItems?playlistId=PLsHNXHp8BW0AHPtb2K1npfOhmipCUOSRt&key=" + YT_KEY + "&part=contentDetails&maxResults=2"
       )
       .then((response) => {
         this.expandable = response.data;

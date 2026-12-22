@@ -1,32 +1,46 @@
-name: Deploy Vue App to GitHub Pages
+# Builds the Vue site and publishes it to GitHub Pages on every push to main.
+# One-time: Settings > Pages > Build and deployment > Source: "GitHub Actions"
+#           Settings > Secrets and variables > Actions > Variables: YT_API_KEY = your (restricted) YouTube key
+name: Deploy website to GitHub Pages
 
 on:
   push:
-    branches:
-      - main  # Trigger deployment when changes are pushed to the main branch
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v2
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '16'  # Use the version of Node.js you need
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Install failed dependencies
-        run: npm install axios vue-axios & npx update-browserslist-db@latest
-
-      - name: Build the project
-        run: npm run build
-
-      - name: Deploy to GitHub Pages
-        run: npm run deploy
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # GitHub automatically provides this token
+          VUE_APP_YT_KEY: ${{ vars.YT_API_KEY }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

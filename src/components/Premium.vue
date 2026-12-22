@@ -46,42 +46,46 @@
       </v-col>
     </v-row>
 
-    <v-row class="join-button" max-width="100%" height="40px"  align="center" justify="space-around" >
-      <v-btn href="https://t.me/RocketStockPicks" large class="blue" min-height="100%" style="color: white; align : centre" >
-        <b>JOIN OUR TELGRAM GROUP</b> <v-icon>fab fa-telegram </v-icon></v-btn
-      >
+    <v-row class="join-button" max-width="100%" align="center" justify="space-around" >
+      <v-btn :href="app + '/signup'" large class="orange darken-2" style="color: white" >
+        <b>JOIN {{ tag }}</b></v-btn>
+      <v-btn href="https://t.me/RocketStockPicks" large outlined style="color: #1d6fa5" >
+        <b>FREE TELEGRAM CHANNEL (EDUCATION UPDATES)</b> <v-icon>fab fa-telegram </v-icon></v-btn>
     </v-row>
     </div>
   </v-container>
 </template>
 <script>
+import { APP_URL, COURSE_TAG } from "@/siteConfig";
 export default {
   data() {
     return {
+      app: APP_URL,
+      tag: COURSE_TAG,
       items: [
         {
           expected:
             "Focus on learning price-action and simple trading strategies",
-          unexpected: "No Portfolio Management at any stage ",
+          unexpected: "No portfolio management, account handling or tips",
         },
         {
           expected:
-            "Our views on selected Stocks and Indices, with emphasis on Technical Analysis",
+            "Lessons on technical analysis with past, delayed examples, and stocks to study (never buy/sell calls)",
           unexpected: "No promises on making money",
         },
         {
           expected:
-            "Occassional audio/video updates on our Telegram or Youtube channel",
+            "Video lessons, live YouTube webinars for Gold, and a private members' Telegram group",
           unexpected: "No obligation on number of learning posts",
         },
         {
           expected:
-            "Subscription renewal in 30 days",
+            "Monthly plans (Silver / Gold), prepaid; no auto-renewal",
           unexpected: "Spoon feeding, learn basic before you join",
         },
         {
           
-          unexpected: "Refund of monthly training fee",
+          unexpected: "Refund of the monthly fee (see the refund policy)",
         },
       ],
     };
