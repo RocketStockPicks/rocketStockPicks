@@ -86,12 +86,13 @@ export const SHOW_TESTIMONIALS = "all";
 export const TESTIMONIALS = [
   { name: "Mrs. Tiwari (Engg)", img: "Tiwari.jpg", show: true,
     text: "Stock selection and highlighting is an niche expertise, and an important element of RocketStockPicks. They showcase Results and Value. They highlight the outcomes they deliver and the value to the clients. I am a happy investor under their guidance." },
-  { name: "Mrs. Kumari (Manager in Big 4)", img: "Kumari.png", show: true,
+  { name: "Mrs. Kumari (IT Manager)", img: "Kumari.png", show: true,
     text: "My first trading experience with your guidance is amazing. You figured out the way to convert loss into profit on quite a few occasions. I would like to thank you for all your efforts. I do hope we share great success together, keep up the good work." },
-  { name: "Mr. Sinha (LIC)", img: "Sinha.png", show: true,
+  { name: "Mr. Sinha (ABM, LIC India)", img: "Sinha.png", show: true,
     text: "Prediction of Swing well before anyone's prediction is amazing and gives you good RR. Thanks and best wishes @RocketStockPicks" },
 ];
-export const TESTIMONIAL_SHOTS = ["testimonial-twitter1.jpeg", "testimonial-twitter2.jpeg"];
+// Screenshots of X posts shown after the quotes, e.g. ["testimonial-twitter1.jpeg"]. Empty = none.
+export const TESTIMONIAL_SHOTS = [];
 
 // Page-view counter from hitwebcounter.com (free). Same counter id as the old site, so the count carries on.
 // Empty string = no counter. It loads an image from their server, so mention it in the privacy policy.
