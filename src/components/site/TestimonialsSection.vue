@@ -5,9 +5,10 @@
       <h2 class="sec-title">Hear from our <em>subscribers</em></h2>
       <p class="lead">What members have said about us. Personal experiences only; past results do not promise future results.</p>
     </div>
-    <div class="track-wrap">
-      <div class="track" :class="{ still: cards.length < 3 }">
-        <div v-for="(c, i) in loop" :key="i" class="card t" :class="{ shot: c.shot }">
+    <div class="wrap slider">
+      <button class="nav prev" aria-label="Previous" @click="go(-1)">&#8249;</button>
+      <div ref="track" class="track" @mouseenter="hold = true" @mouseleave="hold = false" @touchstart.passive="hold = true">
+        <div v-for="(c, i) in cards" :key="i" class="card t" :class="{ shot: c.shot }">
           <template v-if="c.shot"><img :src="c.src" alt="Post on X about Rocket Stock Picks" loading="lazy" /></template>
           <template v-else>
             <img class="face" :src="c.src" alt="" loading="lazy" />
@@ -16,6 +17,7 @@
           </template>
         </div>
       </div>
+      <button class="nav next" aria-label="Next" @click="go(1)">&#8250;</button>
     </div>
   </section>
 </template>
@@ -23,24 +25,43 @@
 import { SHOW_TESTIMONIALS, TESTIMONIALS, TESTIMONIAL_SHOTS } from "@/siteConfig";
 const pic = (f) => require("@/assets/" + f);
 export default {
-  data: () => ({ mode: SHOW_TESTIMONIALS }),
+  data: () => ({ mode: SHOW_TESTIMONIALS, hold: false, timer: null }),
   computed: {
     cards() {
       const q = this.mode === "all" ? TESTIMONIALS.filter((t) => t.show).map((t) => ({ name: t.name, text: t.text, src: pic(t.img) })) : [];
       const s = TESTIMONIAL_SHOTS.map((f) => ({ shot: true, src: pic(f) }));
       return q.concat(s);
     },
-    loop() { return this.cards.length < 3 ? this.cards : this.cards.concat(this.cards); },
+  },
+  mounted() {
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) this.timer = setInterval(() => { if (!this.hold) this.go(1); }, 5000);
+  },
+  beforeDestroy() { clearInterval(this.timer); },
+  methods: {
+    go(dir) {
+      const t = this.$refs.track;
+      if (!t) return;
+      const step = (t.querySelector(".t") || { offsetWidth: 320 }).offsetWidth + 22;
+      const atEnd = t.scrollLeft + t.clientWidth >= t.scrollWidth - 5;
+      const atStart = t.scrollLeft <= 5;
+      if (dir > 0 && atEnd) t.scrollTo({ left: 0, behavior: "smooth" });
+      else if (dir < 0 && atStart) t.scrollTo({ left: t.scrollWidth, behavior: "smooth" });
+      else t.scrollBy({ left: dir * step, behavior: "smooth" });
+    },
   },
 };
 </script>
 <style scoped>
-.track-wrap { overflow: hidden; padding: 6px 0 10px; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.track { display: flex; gap: 22px; width: max-content; animation: slide 55s linear infinite; padding-left: 22px; }
-.track:hover { animation-play-state: paused; }
-.track.still { animation: none; margin: 0 auto; }
-@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+.slider { position: relative; }
+.track { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 6px 2px 14px; scrollbar-width: thin; }
+.track > .t { scroll-snap-align: start; }
+.nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid #2a3660; background: rgba(8, 14, 34, .92); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.nav:hover { border-color: var(--yellow); color: var(--yellow); }
+.prev { left: -8px; } .next { right: -8px; }
+@media (max-width: 760px) { .nav { display: none; } }
 .t { width: 320px; flex: 0 0 auto; text-align: center; }
 .t .face { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--yellow); }
 .t h3 { margin: 12px 0 8px; }
