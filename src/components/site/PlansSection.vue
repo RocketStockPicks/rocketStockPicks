@@ -4,7 +4,7 @@
       <div class="eyebrow">Pricing and plans</div>
       <h2 class="sec-title">Choose your <em>plan</em></h2>
       <div class="switch">
-        <button v-for="t in ['silver', 'gold']" :key="t" :class="{ on: tier === t }" @click="tier = t">{{ plans[t].name }}</button>
+        <button v-for="t in ['bronze', 'silver', 'gold']" :key="t" :class="{ on: tier === t }" @click="tier = t">{{ plans[t].name }}</button>
         <span v-if="showAud" class="cur">
           <button :class="{ on: cur === 'inr' }" @click="cur = 'inr'">₹ INR</button>
           <button :class="{ on: cur === 'aud' }" @click="cur = 'aud'">A$ AUD</button>
@@ -22,7 +22,7 @@
       </div>
       <div class="grid inc">
         <div class="card"><h3>{{ plans[tier].name }} includes</h3><ul><li v-for="p in plans[tier].perks" :key="p">{{ p }}</li></ul></div>
-        <div class="card"><h3>Bronze · free</h3><ul><li v-for="p in bronze" :key="p">{{ p }}</li></ul>
+        <div class="card"><h3>Free account</h3><ul><li v-for="p in free" :key="p">{{ p }}</li></ul>
           <a class="btn ghost small" :href="app + '/signup'">Join free</a></div>
       </div>
       <p class="muted small center">Pay by UPI or bank transfer in India. Plans start when we confirm the payment
@@ -32,9 +32,9 @@
   </section>
 </template>
 <script>
-import { APP_URL, PLANS, MONTHS, BRONZE_PERKS, SHOW_AUD } from "@/siteConfig";
+import { APP_URL, PLANS, MONTHS, FREE_PERKS, SHOW_AUD } from "@/siteConfig";
 export default {
-  data: () => ({ app: APP_URL, plans: PLANS, months: MONTHS, bronze: BRONZE_PERKS, tier: "silver", cur: "inr", showAud: SHOW_AUD }),
+  data: () => ({ app: APP_URL, plans: PLANS, months: MONTHS, free: FREE_PERKS, tier: "silver", cur: "inr", showAud: SHOW_AUD }),
   methods: {
     label(m) { return m === 1 ? "1 month" : m + " months"; },
     money(v) { return this.cur === "inr" ? "₹" + v.toLocaleString("en-IN") : "A$" + v.toLocaleString("en-AU"); },

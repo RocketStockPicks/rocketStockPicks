@@ -25,7 +25,7 @@ export default {
       { i: "&#128200;", t: "Daily screens", d: "Momentum, reversals, ranges and fundamentals for India, the US and Australia, with stock pages and charts." },
       { i: "&#128172;", t: "Ask assistant", d: "Questions in plain words, answered from our data by an assistant that runs on our own server." },
       { i: "&#128269;", t: "20 chart patterns", d: "Engulfing, hammer, cup and handle, RSI, relative strength and more: which stocks show them today, for study." },
-      { i: "&#127909;", t: "Live webinars (Gold)", d: "Once a week on YouTube: methods explained with past and delayed examples." },
+      { i: "&#127909;", t: "Live webinars", d: "On YouTube: monthly market trend (Bronze), twice a month (Silver), every week (Gold), with past and delayed examples." },
       { i: "&#128101;", t: "Members' Telegram group", d: "Discussion and education with other members. No calls, tips or targets." },
     ],
     steps: [

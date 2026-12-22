@@ -8,6 +8,17 @@ export const COURSE_TAG = "#RocketTradersCourse";
 // Plans: price for 1, 3, 6 and 12 months (prepaid, no auto-renewal)
 export const MONTHS = [1, 3, 6, 12];
 export const PLANS = {
+  bronze: {
+    name: "Bronze",
+    inr: [2999, 7999, 14999, 26999],
+    aud: [49, 129, 249, 449],
+    perks: [
+      "Lesson 1 of the course",
+      "Bronze members' Telegram group",
+      "Live market-trend webinar once a month",
+      "Ask assistant: 1 basic question a day",
+    ],
+  },
   silver: {
     name: "Silver",
     inr: [9999, 26999, 49999, 89999],
@@ -18,7 +29,8 @@ export const PLANS = {
       "Stock pages with charts",
       "20 chart patterns and stocks to study",
       "Ask assistant: 5 questions a day",
-      "Members' Telegram group",
+      "Live YouTube webinars twice a month",
+      "Silver & Gold members' Telegram group",
     ],
   },
   gold: {
@@ -28,7 +40,7 @@ export const PLANS = {
     perks: [
       "Everything in Silver",
       "Ask assistant: 10 advanced questions a day",
-      "Live YouTube webinars once a week",
+      "Live YouTube webinars every week",
       "Options study notes (30 days after the trade)",
       "Gold members' Telegram group",
       "Member support",
@@ -37,7 +49,8 @@ export const PLANS = {
 };
 // A$ prices and the INR / AUD switch: hidden while false.
 export const SHOW_AUD = false;
-export const BRONZE_PERKS = ["Intro lesson", "3 basic questions to the Ask assistant", "Verified with your mobile number"];
+// Free account (no plan): what anyone gets after verifying a mobile number.
+export const FREE_PERKS = ["Lesson 1 of the course", "2 questions to the Ask assistant, once per number and email", "Verified with your mobile number"];
 
 // Contacts. The only contact shown on the site is this email. Columns with no names, addresses or
 // numbers are left out of the escalation matrix; an empty email there falls back to this one.
