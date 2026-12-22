@@ -6,7 +6,8 @@
       <p class="lead">Everything lives in one web app that installs on Android and iPhone. India data is shown 30 days later,
         as SEBI requires for education.</p>
       <div class="grid g3">
-        <div v-for="s in items" :key="s.t" class="card"><div class="icon" v-html="s.i"></div><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div>
+        <a v-for="s in items" :key="s.t" class="card svc" :href="app + s.u"><div class="icon" v-html="s.i"></div><h3>{{ s.t }}</h3><p>{{ s.d }}</p>
+          <span class="go">{{ s.go }} &rarr;</span></a>
       </div>
       <div class="card steps">
         <h3 style="text-align:center">How members use it</h3>
@@ -18,15 +19,23 @@
   </section>
 </template>
 <script>
+import { APP_URL } from "@/siteConfig";
 export default {
   data: () => ({
+    app: APP_URL,
     items: [
-      { i: "&#127916;", t: "Video lessons", d: "The full course with captions, from investing basics to index options and broker account guides." },
-      { i: "&#128200;", t: "Daily screens", d: "Momentum, reversals, ranges and fundamentals for India, the US and Australia, with stock pages and charts." },
-      { i: "&#128172;", t: "Ask assistant", d: "Questions in plain words, answered from our data by an assistant that runs on our own server." },
-      { i: "&#128269;", t: "20 chart patterns", d: "Engulfing, hammer, cup and handle, RSI, relative strength and more: which stocks show them today, for study." },
-      { i: "&#127909;", t: "Live webinars", d: "On YouTube: monthly market trend (Bronze), twice a month (Silver), every week (Gold), with past and delayed examples." },
-      { i: "&#128101;", t: "Members' Telegram group", d: "Discussion and education with other members. No calls, tips or targets." },
+      { i: "&#127916;", t: "Video lessons", u: "/courses", go: "See the lessons",
+        d: "The full course with captions, from investing basics to index options and broker account guides. Lesson 1 is free; Silver and Gold open every lesson." },
+      { i: "&#128200;", t: "Daily screens", u: "/app", go: "Open the screens",
+        d: "Momentum, reversals, ranges and fundamentals for India and the US. Free account: 1 screen, Bronze: 5, Silver and Gold: all 10 with stock pages and charts." },
+      { i: "&#128172;", t: "Ask assistant", u: "/app/ask", go: "Ask a question",
+        d: "Questions in plain words, answered from our data by an assistant that runs on our own server." },
+      { i: "&#128269;", t: "20 chart patterns", u: "/app/patterns", go: "See the patterns",
+        d: "Engulfing, hammer, cup and handle, RSI, relative strength and more: which stocks show them today, for study (Silver and Gold)." },
+      { i: "&#127909;", t: "Live webinars", u: "/app/webinars", go: "Webinars",
+        d: "On YouTube: monthly market trend (Bronze), twice a month (Silver), every week (Gold), with past and delayed examples." },
+      { i: "&#128101;", t: "Members' Telegram group", u: "/account", go: "Join from your account",
+        d: "Private groups for Bronze and for Silver and Gold members. Discussion and education; no calls, tips or targets." },
     ],
     steps: [
       { t: "Learn", d: "Watch a lesson and its key ideas." },
@@ -37,6 +46,9 @@ export default {
 };
 </script>
 <style scoped>
+.svc { display: block; text-decoration: none; color: inherit; transition: transform .15s, border-color .15s; }
+.svc:hover { transform: translateY(-3px); border-color: var(--yellow); }
+.svc .go { display: inline-block; margin-top: 10px; color: var(--yellow); font-weight: 700; font-size: 14px; }
 .steps { margin-top: 30px; }
 .step { text-align: center; }
 .step b { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--yellow); color: var(--yellow); font-size: 18px; }

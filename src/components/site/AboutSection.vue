@@ -23,7 +23,7 @@
       <div class="card"><div class="icon">&#9889;</div><h3>Our mission</h3>
         <p>Teach investing and trading as a skill: clear rules, honest risk, and tools that show the data instead of tips.</p></div>
       <div class="card"><div class="icon">&#128065;</div><h3>Our vision</h3>
-        <p>A community of disciplined, well-informed traders in India and Australia who understand every position they take.</p></div>
+        <p>A community of disciplined, well-informed traders in India and the US who understand every position they take.</p></div>
       <div class="card"><div class="icon">&#9878;</div><h3>Our promise</h3>
         <p>Education only. We never handle your account, never promise returns and never sell buy or sell calls.</p></div>
     </div>

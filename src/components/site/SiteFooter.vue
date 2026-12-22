@@ -2,7 +2,7 @@
   <footer class="ftr">
     <div class="wrap cols">
       <div><div class="brand"><img src="@/assets/brand-logo.jpeg" alt="" /> Rocket Stock Picks</div>
-        <p class="muted small">{{ tag }}: education in investing and trading for India and Australia.</p></div>
+        <p class="muted small">{{ tag }}: education in investing and trading for India and the US.</p></div>
       <div><b>Platform</b><a :href="app + '/courses'">Lessons</a><a :href="app + '/pricing'">Plans</a><a :href="app + '/login'">Log in</a><a :href="app + '/install'">Install the app</a></div>
       <div><b>Legal</b><a :href="app + '/legal/terms'">Terms</a><a :href="app + '/legal/privacy'">Privacy</a><a :href="app + '/legal/refunds'">Refunds</a><a href="#compliance">Escalation matrix</a></div>
       <div><b>Follow</b><router-link to="/blog">Blog</router-link><a :href="l.telegram" target="_blank" rel="noopener">Telegram</a><a :href="l.x" target="_blank" rel="noopener">X (Twitter)</a><a :href="l.instagram" target="_blank" rel="noopener">Instagram</a></div>
