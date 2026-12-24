@@ -58,11 +58,14 @@
 
       <div v-if="tab === 'disclaimer'" class="card">
         <h3>Disclaimer</h3>
-        <p>All content, screens, chart patterns, study lists and answers from the Ask assistant are for educational purposes only.
-          They are not investment advice or a recommendation to buy, sell or hold any security. Stocks shown for study may move
-          against the pattern, and we may hold positions in them. Trading, especially in options, carries a high risk of loss;
-          SEBI's study found that most individual F&amp;O traders lose money. Past performance does not guarantee future results.
-          Consult a SEBI-registered adviser before investing.</p>
+        <ul class="pol">
+          <li v-for="(l, i) in disclaimer" :key="i">{{ l }}</li>
+          <li>Screens, chart patterns, study lists and Ask answers describe past and current data; stocks shown for study may move
+            against the pattern, and we may hold positions in them. SEBI's study found that most individual F&amp;O traders lose money.
+            Past performance does not guarantee future results.</li>
+          <li><b>Service hours:</b> {{ hours }}</li>
+        </ul>
+        <p lang="hi"><span v-for="(l, i) in disclaimerHi" :key="'h' + i">{{ l }} </span></p>
       </div>
 
       <div v-if="tab === 'policies'" class="card">
@@ -79,11 +82,12 @@
   </section>
 </template>
 <script>
-import { APP_URL, CONTACTS, SEBI, LINKS } from "@/siteConfig";
+import { APP_URL, CONTACTS, SEBI, LINKS, DISCLAIMER, DISCLAIMER_HI, SERVICE_HOURS } from "@/siteConfig";
 export default {
   data: () => ({ app: APP_URL, contacts: CONTACTS, sebi: SEBI, links: LINKS, tab: "escalation",
     tabs: [{ id: "escalation", label: "Escalation matrix" }, { id: "sebi", label: "SEBI status" },
-      { id: "disclaimer", label: "Disclaimer" }, { id: "policies", label: "Policies" }] }),
+      { id: "disclaimer", label: "Disclaimer" }, { id: "policies", label: "Policies" }],
+    disclaimer: DISCLAIMER, disclaimerHi: DISCLAIMER_HI, hours: SERVICE_HOURS }),
   computed: { registered() { return !!this.sebi.regNo; } },
   mounted() {
     if (location.hash === "#escalation-matrix") { this.tab = "escalation"; this.$nextTick(() => this.$el.scrollIntoView()); }
