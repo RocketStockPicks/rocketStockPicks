@@ -10,15 +10,18 @@
     <div class="wrap disc small muted">
       Education only. {{ registered ? "" : "Not registered with SEBI as a Research Analyst or Investment Adviser. " }}No buy or sell
       recommendations, tips or portfolio management. Stocks shown for study are not recommendations and we may hold positions in them.
-      Trading carries a high risk of loss. © {{ year }} {{ legal }}. Rocket Stock Picks is a brand of {{ legal }}.
+      We do not trade on your behalf or manage your money, and we do not claim our information is 100% accurate: please check with
+      your own trusted sources. Trading and investing are risky; all the money in your demat account can go down to zero.
+      Investments in the securities market are subject to market risks. {{ hours }}
+      © {{ year }} {{ legal }}. Rocket Stock Picks is a brand of {{ legal }}.
     </div>
     <div v-if="counter" class="wrap counter"><span class="muted small">Page views</span>
       <img :src="counter" alt="Page views counter" referrerpolicy="no-referrer-when-downgrade" /></div>
   </footer>
 </template>
 <script>
-import { APP_URL, COURSE_TAG, SEBI, LINKS, VIEW_COUNTER, LEGAL_NAME } from "@/siteConfig";
-export default { data: () => ({ legal: LEGAL_NAME, counter: VIEW_COUNTER, l: LINKS, app: APP_URL, tag: COURSE_TAG, registered: !!SEBI.regNo, year: new Date().getFullYear() }) };
+import { APP_URL, COURSE_TAG, SEBI, LINKS, VIEW_COUNTER, LEGAL_NAME, SERVICE_HOURS } from "@/siteConfig";
+export default { data: () => ({ legal: LEGAL_NAME, counter: VIEW_COUNTER, l: LINKS, app: APP_URL, tag: COURSE_TAG, registered: !!SEBI.regNo, hours: SERVICE_HOURS, year: new Date().getFullYear() }) };
 </script>
 <style scoped>
 .ftr { background: #040714; padding: 46px 0 24px; }

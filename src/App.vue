@@ -1,13 +1,15 @@
 <template>
   <v-app>
     <v-main style="background:#060a17">
+      <RiskBar />
       <router-view />
     </v-main>
   </v-app>
 </template>
 
 <script>
-export default { name: "App" };
+import RiskBar from "@/components/site/RiskBar.vue";
+export default { name: "App", components: { RiskBar } };
 </script>
 <style>
 body,

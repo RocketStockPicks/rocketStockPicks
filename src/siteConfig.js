@@ -113,3 +113,24 @@ export const TESTIMONIAL_SHOTS = [];
 export const VIEW_COUNTER = "https://hitwebcounter.com/counter/counter.php?page=11793020&style=0023&nbdigits=8&type=page&initCount=0";
 // YouTube Data API key from the repository variable YT_API_KEY (restrict it to your domain).
 export const YT_KEY = process.env.VUE_APP_YT_KEY || "";
+
+// Risk disclaimer: the moving bar at the top of every page, the Compliance > Disclaimer tab and the footer.
+// The app (app.rocketstockpicks.co.in) and the course videos use the same words.
+export const DISCLAIMER = [
+  "We are not registered with SEBI or any other regulator. We are not investment advisers or research analysts.",
+  "Everything we share (website, app, courses, live sessions, Telegram and social media) is education based on our own learning and experience, not investment advice.",
+  "Stocks and data shown are for illustration only and are not recommendations.",
+  "Consult a SEBI-registered investment adviser before you trade or invest.",
+  "We do not take trades on your behalf and we do not manage your money.",
+  "We do not claim that our information is 100% accurate or complete, and data may be delayed: please check with your own trusted sources.",
+  "We are not responsible for your profits or losses. There is no guarantee of making money.",
+  "TRADING IS RISKY. INVESTING TOO IS RISKY. THE STOCK MARKET IS A RISKY BUSINESS. WINNING RATES ARE LOW.",
+  "Understand the risks before you start: all the money in your demat account can go down to zero.",
+  "Investments in the securities market are subject to market risks. Read all related documents carefully before investing.",
+];
+export const DISCLAIMER_HI = [
+  "हम SEBI या किसी भी regulator के साथ registered नहीं हैं। हमारा सारा content education है, investment advice नहीं।",
+  "हम आपकी ओर से trade नहीं करते और आपका पैसा manage नहीं करते। हम 100% सही जानकारी का दावा नहीं करते।",
+  "Trading और investing दोनों जोखिम भरे हैं। आपके demat account का सारा पैसा शून्य तक जा सकता है।",
+];
+export const SERVICE_HOURS = "Our services and platform, including the website, app and courses, are not available from 12 AM (midnight) to 8 AM IST.";

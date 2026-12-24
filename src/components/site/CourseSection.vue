@@ -3,8 +3,9 @@
     <div class="wrap">
       <div class="eyebrow">{{ tag }}</div>
       <h2 class="sec-title">The <em>course</em></h2>
-      <p class="lead">13 lessons in four modules, plus step-by-step broker guides. 5 to 8 minutes each, with captions,
-        on any phone or computer. The first lesson is free.</p>
+      <p class="lead">13 lessons in four modules, step-by-step broker guides, and two new courses in English and Hindi
+        (हिंदी) with subtitles in both: positional trading and investing for US and Indian stocks, and trading psychology
+        with the main indicators, using real past prices. The first lesson is free.</p>
       <div class="card free">
         <div class="ftxt"><span class="pill">Free lesson</span><h3>Introduction to investing</h3>
           <p class="muted">Watch the first lesson of the course now, no account needed. About 6 minutes.</p>
@@ -31,6 +32,8 @@ export default {
     { name: "3 · F&O trading (stocks)", lessons: ["Basics of F&O", "Strategies for stock F&O", "Risk management in F&O"] },
     { name: "4 · F&O trading (index)", lessons: ["Index trading strategies", "Index option strategies", "Geopolitical events and index trading"] },
     { name: "Broker guides", lessons: ["HDFC Securities: open and fund", "FYERS: open and fund"] },
+    { name: "Positional course · US + India · EN / हिंदी", lessons: ["Positional trading vs investing", "A watchlist from the screens", "Entries: breakouts and pullbacks", "Stop-loss and position size in ₹ and $", "Exits and trailing stops", "Investing: quality and valuation", "One portfolio across India and the US", "The weekly review and journal"] },
+    { name: "Skills course · psychology and indicators · EN / हिंदी", lessons: ["Fear and greed", "Losses and revenge trades", "Process over outcome", "Trends, support and resistance", "Moving averages", "RSI", "MACD", "Bollinger Bands", "Supertrend", "ATR and volatility", "Volume", "Fibonacci retracements", "Candlesticks", "Chart patterns", "Relative strength"] },
   ] }),
 };
 </script>
