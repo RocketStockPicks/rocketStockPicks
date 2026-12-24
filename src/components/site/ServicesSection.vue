@@ -25,7 +25,7 @@ export default {
     app: APP_URL,
     items: [
       { i: "&#127916;", t: "Video lessons", u: "/courses", go: "See the lessons",
-        d: "The full course with captions, from investing basics to index options, plus new positional and indicator courses in English and Hindi with subtitles in both. Lesson 1 is free; Silver and Gold open every lesson." },
+        d: "The full course with captions, from investing basics to index options, plus new positional and indicator courses in English, Hindi and Hinglish with subtitles in all three. Lesson 1 is free; Silver and Gold open every lesson." },
       { i: "&#128200;", t: "Daily screens", u: "/app", go: "Open the screens",
         d: "Momentum, reversals, ranges and fundamentals for India and the US. Free account: 1 screen, Bronze: 5, Silver and Gold: all 10 with stock pages and charts." },
       { i: "&#128172;", t: "Ask assistant", u: "/app/ask", go: "Ask a question",
